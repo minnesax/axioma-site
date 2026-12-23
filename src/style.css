@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --gutter: max(56px, calc((100vw - 1280px) / 2));
   --bg: #0b1020;
   --surface: #111a30;
   --panel: #14213d;
@@ -35,9 +36,9 @@ nav a:hover, footer a:hover, .text-link:hover { color: var(--accent); }
 .nav-contact { border: 1px solid var(--line); border-radius: 6px; padding: 10px 16px; }
 .nav-contact span, .text-link span { color: var(--accent); margin-left: 4px; }
 .menu-toggle { display: none; }
-.hero { background: var(--bg); }
-.hero-grid { display: grid; grid-template-columns: 1.22fr .78fr; align-items: center; gap: clamp(38px, 7vw, 112px); padding-top: clamp(44px, 6vw, 96px); }
-.hero-copy { padding-block: 10px; }
+.hero { background: var(--bg); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.22fr .78fr; align-items: end; gap: clamp(38px, 7vw, 112px); padding-top: clamp(28px, 3vw, 52px); }
+.hero-copy { padding-block: 24px clamp(48px, 6vw, 100px); }
 .eyebrow, .section-label { display: flex; align-items: center; gap: 11px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
 .dash { width: 24px; height: 2px; background: var(--accent); }
 h1 { font-size: clamp(43px, 4.65vw, 76px); line-height: 1.07; letter-spacing: -.055em; margin: 22px 0; }
@@ -49,13 +50,9 @@ h1 em { display: block; }
 .button:hover { background: #204ce6; transform: translateY(-2px); }
 .button span { font-size: 21px; line-height: 1; }
 .hero-copy .button { margin-top: 28px; }
-.hero-figure { min-width: 0; position: relative; }
-.portrait-frame { position: relative; height: clamp(390px, 38vw, 620px); overflow: hidden; }
-.portrait-frame::before { content: ""; position: absolute; width: 94%; aspect-ratio: 1; left: 3%; bottom: 5%; border-radius: 50%; background: var(--blue); }
-.portrait-frame img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.hero-bottom { display: flex; padding-block: 25px 22px; color: var(--muted); font-size: 14px; }
-.hero-bottom a { display: inline-flex; align-items: center; gap: 9px; }
-.hero-bottom a span { color: var(--accent); font-size: 20px; }
+.hero-figure { min-width: 0; position: relative; width: calc(100% + var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+.portrait-frame { position: relative; height: clamp(410px, 45vw, 700px); overflow: hidden; }
+.portrait-frame img { width: 100%; height: 100%; object-fit: contain; object-position: right bottom; }
 .section { padding-block: clamp(62px, 7vw, 112px); border-top: 1px solid var(--line); }
 .section-label { margin-bottom: clamp(25px, 3.5vw, 52px); }
 .section-label span { font-size: 12px; opacity: .8; }
@@ -87,13 +84,15 @@ footer .brand img { width: 120px; }
 .awaiting { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease; }
 .awaiting.visible { opacity: 1; transform: none; }
 @media (max-width: 900px) {
+  :root { --gutter: 32px; }
   .shell { width: calc(100% - 64px); }
   .hero-grid { gap: 30px; grid-template-columns: 1.1fr .9fr; }
   h1 { font-size: clamp(38px, 5.2vw, 52px); }
-  .portrait-frame { height: 390px; }
+  .portrait-frame { height: 420px; }
   nav { gap: 18px; }
 }
 @media (max-width: 680px) {
+  :root { --gutter: 18px; }
   html { scroll-padding-top: 66px; }
   .shell { width: calc(100% - 36px); }
   .header-inner { min-height: 64px; }
@@ -104,12 +103,11 @@ footer .brand img { width: 120px; }
   nav a { padding: 12px 8px; }
   .nav-contact { border: 0; }
   .hero-grid, .about-grid, .principles-grid, .contact-grid { grid-template-columns: 1fr; }
-  .hero-grid { padding-top: 30px; gap: 24px; }
+  .hero-grid { padding-top: 30px; gap: 20px; }
   .hero-copy { padding: 0; }
   h1 { font-size: clamp(37px, 9.6vw, 60px); margin-block: 15px; }
   .hero-copy .button { margin-top: 20px; }
-  .portrait-frame { height: clamp(340px, 105vw, 520px); }
-  .hero-bottom { padding-block: 18px; }
+  .portrait-frame { height: clamp(340px, 112vw, 540px); }
   .section { padding-block: 52px; }
   .section-label { margin-bottom: 22px; }
   .about-grid, .principles-grid, .contact-grid { gap: 22px; }
